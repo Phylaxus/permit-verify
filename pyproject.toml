@@ -11,7 +11,7 @@ license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
 dependencies = []
-keywords = ["biosecurity", "dna-synthesis", "benchtop", "ed25519", "offline"]
+keywords = ["dna-synthesis-screening", "biosecurity", "dna-synthesis", "benchtop", "ed25519", "offline"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Environment :: Console",
@@ -29,8 +29,11 @@ test = ["pytest>=8"]
 permit-verify = "permit_verify.cli:main"
 
 [project.urls]
-Homepage = "https://phylaxus.com/trust"
+Homepage = "https://phylaxus.com/open-source/"
+Documentation = "https://github.com/Phylaxus/permit-verify#readme"
 Source = "https://github.com/Phylaxus/permit-verify"
+Issues = "https://github.com/Phylaxus/permit-verify/issues"
+"Technical report" = "https://doi.org/10.5281/zenodo.25198153"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/permit_verify"]

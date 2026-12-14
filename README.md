@@ -22,9 +22,9 @@ permit before it starts. `permit-verify` is that check.
 
 | | |
 | --- | --- |
-| [`SPEC.md`](SPEC.md) | The permit format, the signed message, the sequence hash, and the verification procedure. |
-| [`vectors/v1.json`](vectors/v1.json) | Permits issued by the Phylaxus engine, with the expected status for each case. |
-| [`src/permit_verify/`](src/permit_verify) | Reference implementation and the `permit-verify` command. |
+| [`SPEC.md`](https://github.com/Phylaxus/permit-verify/blob/main/SPEC.md) | The permit format, the signed message, the sequence hash, and the verification procedure. |
+| [`vectors/v1.json`](https://github.com/Phylaxus/permit-verify/blob/main/vectors/v1.json) | Permits issued by the Phylaxus engine, with the expected status for each case. |
+| [`src/permit_verify/`](https://github.com/Phylaxus/permit-verify/tree/main/src/permit_verify) | Reference implementation and the `permit-verify` command. |
 
 ## Use it on a device
 
