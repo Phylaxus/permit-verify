@@ -1,0 +1,523 @@
+{
+  "description": "Test vectors for phylaxus-permit/1. The permits were issued by the Phylaxus engine with a throwaway ledger key. Verify each case with public_key, leeway, and the case's sequence, device, now and used ids; the result must be the case's status.",
+  "public_key": "6fYaWH4jv1atxfy1PePu/VZh0wbyCh+IEe5gpOGprfQ=",
+  "leeway": 60,
+  "signed_message_of_valid": "phylaxus-permit/1\nid pmt_1953af59a4790edeb11c1bb4df33cb84\nissuer phylaxus.com/log/inst_3bdc7f15351cf84f\ndevice bt-0042\nseq_hash 349df0b36bdfd7af164debc9862250ed1293aefba45c02986e44584167246f5e\nnbf 1804082781\nexp 1804086381\nledger_seq 41\n",
+  "cases": [
+    {
+      "name": "valid",
+      "permit": {
+        "permit": "phylaxus-permit/1",
+        "id": "pmt_1953af59a4790edeb11c1bb4df33cb84",
+        "issuer": "phylaxus.com/log/inst_3bdc7f15351cf84f",
+        "device": "bt-0042",
+        "seq_hash": "349df0b36bdfd7af164debc9862250ed1293aefba45c02986e44584167246f5e",
+        "nbf": 1804082781,
+        "exp": 1804086381,
+        "ledger_seq": 41,
+        "signature": "Mt8FkKEFc5cvO0+iYrcpLoA/cV3QR8DVPHUEHQVjcx8fK5Rw5hAMwjZKW2owLx57aaT/gxaLAmfJrzPKmFvwBQ=="
+      },
+      "sequence": "ACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCA",
+      "device": "bt-0042",
+      "now": 1804083381,
+      "used": [],
+      "status": "VALID"
+    },
+    {
+      "name": "valid with formatting in the sequence",
+      "permit": {
+        "permit": "phylaxus-permit/1",
+        "id": "pmt_1953af59a4790edeb11c1bb4df33cb84",
+        "issuer": "phylaxus.com/log/inst_3bdc7f15351cf84f",
+        "device": "bt-0042",
+        "seq_hash": "349df0b36bdfd7af164debc9862250ed1293aefba45c02986e44584167246f5e",
+        "nbf": 1804082781,
+        "exp": 1804086381,
+        "ledger_seq": 41,
+        "signature": "Mt8FkKEFc5cvO0+iYrcpLoA/cV3QR8DVPHUEHQVjcx8fK5Rw5hAMwjZKW2owLx57aaT/gxaLAmfJrzPKmFvwBQ=="
+      },
+      "sequence": "acgttgca acgttgca\nacgttgca acgttgca\n1 acgttgca acgttgca\nacgttgca-acgttgca\n",
+      "device": "bt-0042",
+      "now": 1804083381,
+      "used": [],
+      "status": "VALID"
+    },
+    {
+      "name": "valid at nbf minus leeway",
+      "permit": {
+        "permit": "phylaxus-permit/1",
+        "id": "pmt_1953af59a4790edeb11c1bb4df33cb84",
+        "issuer": "phylaxus.com/log/inst_3bdc7f15351cf84f",
+        "device": "bt-0042",
+        "seq_hash": "349df0b36bdfd7af164debc9862250ed1293aefba45c02986e44584167246f5e",
+        "nbf": 1804082781,
+        "exp": 1804086381,
+        "ledger_seq": 41,
+        "signature": "Mt8FkKEFc5cvO0+iYrcpLoA/cV3QR8DVPHUEHQVjcx8fK5Rw5hAMwjZKW2owLx57aaT/gxaLAmfJrzPKmFvwBQ=="
+      },
+      "sequence": "ACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCA",
+      "device": "bt-0042",
+      "now": 1804082721,
+      "used": [],
+      "status": "VALID"
+    },
+    {
+      "name": "valid one second before exp plus leeway",
+      "permit": {
+        "permit": "phylaxus-permit/1",
+        "id": "pmt_1953af59a4790edeb11c1bb4df33cb84",
+        "issuer": "phylaxus.com/log/inst_3bdc7f15351cf84f",
+        "device": "bt-0042",
+        "seq_hash": "349df0b36bdfd7af164debc9862250ed1293aefba45c02986e44584167246f5e",
+        "nbf": 1804082781,
+        "exp": 1804086381,
+        "ledger_seq": 41,
+        "signature": "Mt8FkKEFc5cvO0+iYrcpLoA/cV3QR8DVPHUEHQVjcx8fK5Rw5hAMwjZKW2owLx57aaT/gxaLAmfJrzPKmFvwBQ=="
+      },
+      "sequence": "ACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCA",
+      "device": "bt-0042",
+      "now": 1804086440,
+      "used": [],
+      "status": "VALID"
+    },
+    {
+      "name": "valid when other permits were used",
+      "permit": {
+        "permit": "phylaxus-permit/1",
+        "id": "pmt_1953af59a4790edeb11c1bb4df33cb84",
+        "issuer": "phylaxus.com/log/inst_3bdc7f15351cf84f",
+        "device": "bt-0042",
+        "seq_hash": "349df0b36bdfd7af164debc9862250ed1293aefba45c02986e44584167246f5e",
+        "nbf": 1804082781,
+        "exp": 1804086381,
+        "ledger_seq": 41,
+        "signature": "Mt8FkKEFc5cvO0+iYrcpLoA/cV3QR8DVPHUEHQVjcx8fK5Rw5hAMwjZKW2owLx57aaT/gxaLAmfJrzPKmFvwBQ=="
+      },
+      "sequence": "ACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCA",
+      "device": "bt-0042",
+      "now": 1804083381,
+      "used": [
+        "pmt_00000000000000000000000000000000"
+      ],
+      "status": "VALID"
+    },
+    {
+      "name": "permit given as JSON text",
+      "permit": "{\"permit\": \"phylaxus-permit/1\", \"id\": \"pmt_1953af59a4790edeb11c1bb4df33cb84\", \"issuer\": \"phylaxus.com/log/inst_3bdc7f15351cf84f\", \"device\": \"bt-0042\", \"seq_hash\": \"349df0b36bdfd7af164debc9862250ed1293aefba45c02986e44584167246f5e\", \"nbf\": 1804082781, \"exp\": 1804086381, \"ledger_seq\": 41, \"signature\": \"Mt8FkKEFc5cvO0+iYrcpLoA/cV3QR8DVPHUEHQVjcx8fK5Rw5hAMwjZKW2owLx57aaT/gxaLAmfJrzPKmFvwBQ==\"}",
+      "sequence": "ACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCA",
+      "device": "bt-0042",
+      "now": 1804083381,
+      "used": [],
+      "status": "VALID"
+    },
+    {
+      "name": "missing member",
+      "permit": {
+        "permit": "phylaxus-permit/1",
+        "id": "pmt_1953af59a4790edeb11c1bb4df33cb84",
+        "issuer": "phylaxus.com/log/inst_3bdc7f15351cf84f",
+        "device": "bt-0042",
+        "seq_hash": "349df0b36bdfd7af164debc9862250ed1293aefba45c02986e44584167246f5e",
+        "nbf": 1804082781,
+        "exp": 1804086381,
+        "signature": "Mt8FkKEFc5cvO0+iYrcpLoA/cV3QR8DVPHUEHQVjcx8fK5Rw5hAMwjZKW2owLx57aaT/gxaLAmfJrzPKmFvwBQ=="
+      },
+      "sequence": "ACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCA",
+      "device": "bt-0042",
+      "now": 1804083381,
+      "used": [],
+      "status": "MALFORMED"
+    },
+    {
+      "name": "unexpected member",
+      "permit": {
+        "permit": "phylaxus-permit/1",
+        "id": "pmt_1953af59a4790edeb11c1bb4df33cb84",
+        "issuer": "phylaxus.com/log/inst_3bdc7f15351cf84f",
+        "device": "bt-0042",
+        "seq_hash": "349df0b36bdfd7af164debc9862250ed1293aefba45c02986e44584167246f5e",
+        "nbf": 1804082781,
+        "exp": 1804086381,
+        "ledger_seq": 41,
+        "signature": "Mt8FkKEFc5cvO0+iYrcpLoA/cV3QR8DVPHUEHQVjcx8fK5Rw5hAMwjZKW2owLx57aaT/gxaLAmfJrzPKmFvwBQ==",
+        "verdict": "CLEAR"
+      },
+      "sequence": "ACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCA",
+      "device": "bt-0042",
+      "now": 1804083381,
+      "used": [],
+      "status": "MALFORMED"
+    },
+    {
+      "name": "unsupported format",
+      "permit": {
+        "permit": "phylaxus-permit/2",
+        "id": "pmt_1953af59a4790edeb11c1bb4df33cb84",
+        "issuer": "phylaxus.com/log/inst_3bdc7f15351cf84f",
+        "device": "bt-0042",
+        "seq_hash": "349df0b36bdfd7af164debc9862250ed1293aefba45c02986e44584167246f5e",
+        "nbf": 1804082781,
+        "exp": 1804086381,
+        "ledger_seq": 41,
+        "signature": "Mt8FkKEFc5cvO0+iYrcpLoA/cV3QR8DVPHUEHQVjcx8fK5Rw5hAMwjZKW2owLx57aaT/gxaLAmfJrzPKmFvwBQ=="
+      },
+      "sequence": "ACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCA",
+      "device": "bt-0042",
+      "now": 1804083381,
+      "used": [],
+      "status": "MALFORMED"
+    },
+    {
+      "name": "id not well formed",
+      "permit": {
+        "permit": "phylaxus-permit/1",
+        "id": "pmt_123",
+        "issuer": "phylaxus.com/log/inst_3bdc7f15351cf84f",
+        "device": "bt-0042",
+        "seq_hash": "349df0b36bdfd7af164debc9862250ed1293aefba45c02986e44584167246f5e",
+        "nbf": 1804082781,
+        "exp": 1804086381,
+        "ledger_seq": 41,
+        "signature": "Mt8FkKEFc5cvO0+iYrcpLoA/cV3QR8DVPHUEHQVjcx8fK5Rw5hAMwjZKW2owLx57aaT/gxaLAmfJrzPKmFvwBQ=="
+      },
+      "sequence": "ACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCA",
+      "device": "bt-0042",
+      "now": 1804083381,
+      "used": [],
+      "status": "MALFORMED"
+    },
+    {
+      "name": "nbf is not an integer",
+      "permit": {
+        "permit": "phylaxus-permit/1",
+        "id": "pmt_1953af59a4790edeb11c1bb4df33cb84",
+        "issuer": "phylaxus.com/log/inst_3bdc7f15351cf84f",
+        "device": "bt-0042",
+        "seq_hash": "349df0b36bdfd7af164debc9862250ed1293aefba45c02986e44584167246f5e",
+        "nbf": "1804082781",
+        "exp": 1804086381,
+        "ledger_seq": 41,
+        "signature": "Mt8FkKEFc5cvO0+iYrcpLoA/cV3QR8DVPHUEHQVjcx8fK5Rw5hAMwjZKW2owLx57aaT/gxaLAmfJrzPKmFvwBQ=="
+      },
+      "sequence": "ACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCA",
+      "device": "bt-0042",
+      "now": 1804083381,
+      "used": [],
+      "status": "MALFORMED"
+    },
+    {
+      "name": "nbf is a boolean",
+      "permit": {
+        "permit": "phylaxus-permit/1",
+        "id": "pmt_1953af59a4790edeb11c1bb4df33cb84",
+        "issuer": "phylaxus.com/log/inst_3bdc7f15351cf84f",
+        "device": "bt-0042",
+        "seq_hash": "349df0b36bdfd7af164debc9862250ed1293aefba45c02986e44584167246f5e",
+        "nbf": true,
+        "exp": 1804086381,
+        "ledger_seq": 41,
+        "signature": "Mt8FkKEFc5cvO0+iYrcpLoA/cV3QR8DVPHUEHQVjcx8fK5Rw5hAMwjZKW2owLx57aaT/gxaLAmfJrzPKmFvwBQ=="
+      },
+      "sequence": "ACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCA",
+      "device": "bt-0042",
+      "now": 1804083381,
+      "used": [],
+      "status": "MALFORMED"
+    },
+    {
+      "name": "nbf not before exp",
+      "permit": {
+        "permit": "phylaxus-permit/1",
+        "id": "pmt_1953af59a4790edeb11c1bb4df33cb84",
+        "issuer": "phylaxus.com/log/inst_3bdc7f15351cf84f",
+        "device": "bt-0042",
+        "seq_hash": "349df0b36bdfd7af164debc9862250ed1293aefba45c02986e44584167246f5e",
+        "nbf": 1804086381,
+        "exp": 1804086381,
+        "ledger_seq": 41,
+        "signature": "Mt8FkKEFc5cvO0+iYrcpLoA/cV3QR8DVPHUEHQVjcx8fK5Rw5hAMwjZKW2owLx57aaT/gxaLAmfJrzPKmFvwBQ=="
+      },
+      "sequence": "ACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCA",
+      "device": "bt-0042",
+      "now": 1804083381,
+      "used": [],
+      "status": "MALFORMED"
+    },
+    {
+      "name": "signature not base64",
+      "permit": {
+        "permit": "phylaxus-permit/1",
+        "id": "pmt_1953af59a4790edeb11c1bb4df33cb84",
+        "issuer": "phylaxus.com/log/inst_3bdc7f15351cf84f",
+        "device": "bt-0042",
+        "seq_hash": "349df0b36bdfd7af164debc9862250ed1293aefba45c02986e44584167246f5e",
+        "nbf": 1804082781,
+        "exp": 1804086381,
+        "ledger_seq": 41,
+        "signature": "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!=="
+      },
+      "sequence": "ACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCA",
+      "device": "bt-0042",
+      "now": 1804083381,
+      "used": [],
+      "status": "MALFORMED"
+    },
+    {
+      "name": "duplicate member",
+      "permit": "{\"permit\": \"phylaxus-permit/1\", \"id\": \"pmt_1953af59a4790edeb11c1bb4df33cb84\", \"issuer\": \"phylaxus.com/log/inst_3bdc7f15351cf84f\", \"device\": \"bt-0042\", \"seq_hash\": \"349df0b36bdfd7af164debc9862250ed1293aefba45c02986e44584167246f5e\", \"nbf\": 1804082781, \"exp\": 1804086381, \"ledger_seq\": 41, \"signature\": \"Mt8FkKEFc5cvO0+iYrcpLoA/cV3QR8DVPHUEHQVjcx8fK5Rw5hAMwjZKW2owLx57aaT/gxaLAmfJrzPKmFvwBQ==\", \"device\": \"bt-0099\"}",
+      "sequence": "ACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCA",
+      "device": "bt-0042",
+      "now": 1804083381,
+      "used": [],
+      "status": "MALFORMED"
+    },
+    {
+      "name": "not JSON",
+      "permit": "{\"permit\": \"phylaxus-permit/1\", \"id\": \"pmt_1953af59a4790edeb11c1bb4df33cb84\", \"issuer\": \"phylaxus.com/log/inst_3bdc7f15351cf84f\", \"device\": \"bt-0042\", \"seq_hash\": \"349df0b36bdfd7af164debc9862250ed1293aefba45c02986e44584167246f5e\", \"nbf\": 1804082781, \"exp\": 1804086381, \"ledger_seq\": 41, \"signature\": \"Mt8FkKEFc5cvO0+iYrcpLoA/cV3QR8DVPHUEHQVjcx8fK5Rw5hAMwjZKW2owLx57aaT/gxaLAmfJrzPKmFvwBQ==\"",
+      "sequence": "ACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCA",
+      "device": "bt-0042",
+      "now": 1804083381,
+      "used": [],
+      "status": "MALFORMED"
+    },
+    {
+      "name": "not an object",
+      "permit": "[]",
+      "sequence": "ACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCA",
+      "device": "bt-0042",
+      "now": 1804083381,
+      "used": [],
+      "status": "MALFORMED"
+    },
+    {
+      "name": "signature altered",
+      "permit": {
+        "permit": "phylaxus-permit/1",
+        "id": "pmt_1953af59a4790edeb11c1bb4df33cb84",
+        "issuer": "phylaxus.com/log/inst_3bdc7f15351cf84f",
+        "device": "bt-0042",
+        "seq_hash": "349df0b36bdfd7af164debc9862250ed1293aefba45c02986e44584167246f5e",
+        "nbf": 1804082781,
+        "exp": 1804086381,
+        "ledger_seq": 41,
+        "signature": "M98FkKEFc5cvO0+iYrcpLoA/cV3QR8DVPHUEHQVjcx8fK5Rw5hAMwjZKW2owLx57aaT/gxaLAmfJrzPKmFvwBQ=="
+      },
+      "sequence": "ACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCA",
+      "device": "bt-0042",
+      "now": 1804083381,
+      "used": [],
+      "status": "INVALID_SIGNATURE"
+    },
+    {
+      "name": "exp extended",
+      "permit": {
+        "permit": "phylaxus-permit/1",
+        "id": "pmt_1953af59a4790edeb11c1bb4df33cb84",
+        "issuer": "phylaxus.com/log/inst_3bdc7f15351cf84f",
+        "device": "bt-0042",
+        "seq_hash": "349df0b36bdfd7af164debc9862250ed1293aefba45c02986e44584167246f5e",
+        "nbf": 1804082781,
+        "exp": 1804172781,
+        "ledger_seq": 41,
+        "signature": "Mt8FkKEFc5cvO0+iYrcpLoA/cV3QR8DVPHUEHQVjcx8fK5Rw5hAMwjZKW2owLx57aaT/gxaLAmfJrzPKmFvwBQ=="
+      },
+      "sequence": "ACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCA",
+      "device": "bt-0042",
+      "now": 1804083381,
+      "used": [],
+      "status": "INVALID_SIGNATURE"
+    },
+    {
+      "name": "device changed",
+      "permit": {
+        "permit": "phylaxus-permit/1",
+        "id": "pmt_1953af59a4790edeb11c1bb4df33cb84",
+        "issuer": "phylaxus.com/log/inst_3bdc7f15351cf84f",
+        "device": "bt-0099",
+        "seq_hash": "349df0b36bdfd7af164debc9862250ed1293aefba45c02986e44584167246f5e",
+        "nbf": 1804082781,
+        "exp": 1804086381,
+        "ledger_seq": 41,
+        "signature": "Mt8FkKEFc5cvO0+iYrcpLoA/cV3QR8DVPHUEHQVjcx8fK5Rw5hAMwjZKW2owLx57aaT/gxaLAmfJrzPKmFvwBQ=="
+      },
+      "sequence": "ACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCA",
+      "device": "bt-0099",
+      "now": 1804083381,
+      "used": [],
+      "status": "INVALID_SIGNATURE"
+    },
+    {
+      "name": "seq_hash changed",
+      "permit": {
+        "permit": "phylaxus-permit/1",
+        "id": "pmt_1953af59a4790edeb11c1bb4df33cb84",
+        "issuer": "phylaxus.com/log/inst_3bdc7f15351cf84f",
+        "device": "bt-0042",
+        "seq_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nbf": 1804082781,
+        "exp": 1804086381,
+        "ledger_seq": 41,
+        "signature": "Mt8FkKEFc5cvO0+iYrcpLoA/cV3QR8DVPHUEHQVjcx8fK5Rw5hAMwjZKW2owLx57aaT/gxaLAmfJrzPKmFvwBQ=="
+      },
+      "sequence": "ACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCA",
+      "device": "bt-0042",
+      "now": 1804083381,
+      "used": [],
+      "status": "INVALID_SIGNATURE"
+    },
+    {
+      "name": "issued by another ledger",
+      "permit": {
+        "permit": "phylaxus-permit/1",
+        "id": "pmt_e373bd3e64f2d04f2531c3e0b15468d1",
+        "issuer": "phylaxus.com/log/inst_960cf3a0bcfeae7b",
+        "device": "bt-0042",
+        "seq_hash": "349df0b36bdfd7af164debc9862250ed1293aefba45c02986e44584167246f5e",
+        "nbf": 1804082781,
+        "exp": 1804086381,
+        "ledger_seq": 1,
+        "signature": "O4Y+SmlW2omYLqtgaUgMSPk43HapYsBQaV611kUaPpcsv7GMx0db4g0twkngLjreWGGGmOZxEUCQoLn817ADDw=="
+      },
+      "sequence": "ACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCA",
+      "device": "bt-0042",
+      "now": 1804083381,
+      "used": [],
+      "status": "INVALID_SIGNATURE"
+    },
+    {
+      "name": "issuer replaced",
+      "permit": {
+        "permit": "phylaxus-permit/1",
+        "id": "pmt_1953af59a4790edeb11c1bb4df33cb84",
+        "issuer": "phylaxus.com/log/inst_960cf3a0bcfeae7b",
+        "device": "bt-0042",
+        "seq_hash": "349df0b36bdfd7af164debc9862250ed1293aefba45c02986e44584167246f5e",
+        "nbf": 1804082781,
+        "exp": 1804086381,
+        "ledger_seq": 41,
+        "signature": "Mt8FkKEFc5cvO0+iYrcpLoA/cV3QR8DVPHUEHQVjcx8fK5Rw5hAMwjZKW2owLx57aaT/gxaLAmfJrzPKmFvwBQ=="
+      },
+      "sequence": "ACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCA",
+      "device": "bt-0042",
+      "now": 1804083381,
+      "used": [],
+      "status": "INVALID_SIGNATURE"
+    },
+    {
+      "name": "another device",
+      "permit": {
+        "permit": "phylaxus-permit/1",
+        "id": "pmt_1953af59a4790edeb11c1bb4df33cb84",
+        "issuer": "phylaxus.com/log/inst_3bdc7f15351cf84f",
+        "device": "bt-0042",
+        "seq_hash": "349df0b36bdfd7af164debc9862250ed1293aefba45c02986e44584167246f5e",
+        "nbf": 1804082781,
+        "exp": 1804086381,
+        "ledger_seq": 41,
+        "signature": "Mt8FkKEFc5cvO0+iYrcpLoA/cV3QR8DVPHUEHQVjcx8fK5Rw5hAMwjZKW2owLx57aaT/gxaLAmfJrzPKmFvwBQ=="
+      },
+      "sequence": "ACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCA",
+      "device": "bt-0043",
+      "now": 1804083381,
+      "used": [],
+      "status": "WRONG_DEVICE"
+    },
+    {
+      "name": "another sequence",
+      "permit": {
+        "permit": "phylaxus-permit/1",
+        "id": "pmt_1953af59a4790edeb11c1bb4df33cb84",
+        "issuer": "phylaxus.com/log/inst_3bdc7f15351cf84f",
+        "device": "bt-0042",
+        "seq_hash": "349df0b36bdfd7af164debc9862250ed1293aefba45c02986e44584167246f5e",
+        "nbf": 1804082781,
+        "exp": 1804086381,
+        "ledger_seq": 41,
+        "signature": "Mt8FkKEFc5cvO0+iYrcpLoA/cV3QR8DVPHUEHQVjcx8fK5Rw5hAMwjZKW2owLx57aaT/gxaLAmfJrzPKmFvwBQ=="
+      },
+      "sequence": "ACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGC",
+      "device": "bt-0042",
+      "now": 1804083381,
+      "used": [],
+      "status": "SEQUENCE_MISMATCH"
+    },
+    {
+      "name": "non-ASCII sequence",
+      "permit": {
+        "permit": "phylaxus-permit/1",
+        "id": "pmt_1953af59a4790edeb11c1bb4df33cb84",
+        "issuer": "phylaxus.com/log/inst_3bdc7f15351cf84f",
+        "device": "bt-0042",
+        "seq_hash": "349df0b36bdfd7af164debc9862250ed1293aefba45c02986e44584167246f5e",
+        "nbf": 1804082781,
+        "exp": 1804086381,
+        "ledger_seq": 41,
+        "signature": "Mt8FkKEFc5cvO0+iYrcpLoA/cV3QR8DVPHUEHQVjcx8fK5Rw5hAMwjZKW2owLx57aaT/gxaLAmfJrzPKmFvwBQ=="
+      },
+      "sequence": "ACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAé",
+      "device": "bt-0042",
+      "now": 1804083381,
+      "used": [],
+      "status": "SEQUENCE_MISMATCH"
+    },
+    {
+      "name": "before nbf minus leeway",
+      "permit": {
+        "permit": "phylaxus-permit/1",
+        "id": "pmt_1953af59a4790edeb11c1bb4df33cb84",
+        "issuer": "phylaxus.com/log/inst_3bdc7f15351cf84f",
+        "device": "bt-0042",
+        "seq_hash": "349df0b36bdfd7af164debc9862250ed1293aefba45c02986e44584167246f5e",
+        "nbf": 1804082781,
+        "exp": 1804086381,
+        "ledger_seq": 41,
+        "signature": "Mt8FkKEFc5cvO0+iYrcpLoA/cV3QR8DVPHUEHQVjcx8fK5Rw5hAMwjZKW2owLx57aaT/gxaLAmfJrzPKmFvwBQ=="
+      },
+      "sequence": "ACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCA",
+      "device": "bt-0042",
+      "now": 1804082720,
+      "used": [],
+      "status": "NOT_YET_VALID"
+    },
+    {
+      "name": "at exp plus leeway",
+      "permit": {
+        "permit": "phylaxus-permit/1",
+        "id": "pmt_1953af59a4790edeb11c1bb4df33cb84",
+        "issuer": "phylaxus.com/log/inst_3bdc7f15351cf84f",
+        "device": "bt-0042",
+        "seq_hash": "349df0b36bdfd7af164debc9862250ed1293aefba45c02986e44584167246f5e",
+        "nbf": 1804082781,
+        "exp": 1804086381,
+        "ledger_seq": 41,
+        "signature": "Mt8FkKEFc5cvO0+iYrcpLoA/cV3QR8DVPHUEHQVjcx8fK5Rw5hAMwjZKW2owLx57aaT/gxaLAmfJrzPKmFvwBQ=="
+      },
+      "sequence": "ACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCA",
+      "device": "bt-0042",
+      "now": 1804086441,
+      "used": [],
+      "status": "EXPIRED"
+    },
+    {
+      "name": "already used",
+      "permit": {
+        "permit": "phylaxus-permit/1",
+        "id": "pmt_1953af59a4790edeb11c1bb4df33cb84",
+        "issuer": "phylaxus.com/log/inst_3bdc7f15351cf84f",
+        "device": "bt-0042",
+        "seq_hash": "349df0b36bdfd7af164debc9862250ed1293aefba45c02986e44584167246f5e",
+        "nbf": 1804082781,
+        "exp": 1804086381,
+        "ledger_seq": 41,
+        "signature": "Mt8FkKEFc5cvO0+iYrcpLoA/cV3QR8DVPHUEHQVjcx8fK5Rw5hAMwjZKW2owLx57aaT/gxaLAmfJrzPKmFvwBQ=="
+      },
+      "sequence": "ACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCAACGTTGCA",
+      "device": "bt-0042",
+      "now": 1804083381,
+      "used": [
+        "pmt_1953af59a4790edeb11c1bb4df33cb84"
+      ],
+      "status": "REPLAYED"
+    }
+  ]
+}

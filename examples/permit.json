@@ -1,0 +1,11 @@
+{
+  "permit": "phylaxus-permit/1",
+  "id": "pmt_1953af59a4790edeb11c1bb4df33cb84",
+  "issuer": "phylaxus.com/log/inst_3bdc7f15351cf84f",
+  "device": "bt-0042",
+  "seq_hash": "349df0b36bdfd7af164debc9862250ed1293aefba45c02986e44584167246f5e",
+  "nbf": 1804082781,
+  "exp": 1804086381,
+  "ledger_seq": 41,
+  "signature": "Mt8FkKEFc5cvO0+iYrcpLoA/cV3QR8DVPHUEHQVjcx8fK5Rw5hAMwjZKW2owLx57aaT/gxaLAmfJrzPKmFvwBQ=="
+}
