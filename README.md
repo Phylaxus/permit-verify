@@ -1,5 +1,7 @@
 # permit-verify
 
+https://phylaxus.com/open-source
+
 Offline verifier for Phylaxus synthesis permits.
 
 A benchtop synthesizer cannot screen sequences itself, and it may be offline
