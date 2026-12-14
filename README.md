@@ -1,6 +1,7 @@
 # permit-verify
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25200154.svg)](https://doi.org/10.5281/zenodo.25200154)
+[![PyPI](https://img.shields.io/pypi/v/phylaxus-permit-verify)](https://pypi.org/project/phylaxus-permit-verify/)
 
 Part of the open formats published by [Phylaxus](https://phylaxus.com/open-source/).
 
@@ -63,7 +64,7 @@ used ids, keep time.
 ## Use it from the command line
 
 ```bash
-pipx install git+https://github.com/Phylaxus/permit-verify
+pipx install phylaxus-permit-verify
 ```
 
 ```console
