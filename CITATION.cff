@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "permit-verify: offline verifier for Phylaxus synthesis permits"
+abstract: "Offline verifier for Phylaxus synthesis permits. A benchtop synthesizer checks a signed permit against the queued sequence, its clock and a pinned public key before it starts. Pure Python, standard library only, with its own RFC 8032 Ed25519 verifier and published test vectors."
+authors:
+  - family-names: Soliman
+    given-names: Ziad
+    affiliation: Phylaxus
+version: 1.0.0
+date-released: 2026-12-14
+doi: 10.5281/zenodo.25200154
+license: MIT
+repository-code: "https://github.com/Phylaxus/permit-verify"
+url: "https://phylaxus.com/open-source/"
+keywords:
+  - "synthesis permit"
+  - "benchtop DNA synthesizer"
+  - "offline verification"
+  - "Ed25519"
+  - "RFC 8032"
+  - "DNA synthesis screening"
+  - "NSTM-6"
+references:
+  - type: report
+    title: "Verifiable Nucleic Acid Synthesis Screening Without Sequence Egress: Offline Synthesis Permits and Tamper-Evident Audit Ledgers"
+    authors:
+      - family-names: Soliman
+        given-names: Ziad
+        affiliation: Phylaxus
+    year: 2026
+    doi: 10.5281/zenodo.25198153
+    url: "https://doi.org/10.5281/zenodo.25198153"

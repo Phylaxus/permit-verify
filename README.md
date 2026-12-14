@@ -1,6 +1,8 @@
 # permit-verify
 
-https://phylaxus.com/open-source
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25200154.svg)](https://doi.org/10.5281/zenodo.25200154)
+
+Part of the open formats published by [Phylaxus](https://phylaxus.com/open-source/).
 
 Offline verifier for Phylaxus synthesis permits.
 
@@ -100,6 +102,19 @@ pin the same public key auditors use.
 pip install -e ".[test]"
 pytest
 ```
+
+## Citation
+
+Cite this software as:
+
+> Soliman, Z. (2026). *permit-verify* (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25200155
+
+`https://doi.org/10.5281/zenodo.25200154` always resolves to the latest release.
+The format and its verification are described in:
+
+> Soliman, Z. (2026). *Verifiable Nucleic Acid Synthesis Screening Without Sequence Egress: Offline Synthesis Permits and Tamper-Evident Audit Ledgers*. Technical report, version 1.0. Zenodo. https://doi.org/10.5281/zenodo.25198153
+
+`CITATION.cff` holds the same metadata in machine-readable form.
 
 ## License
 
